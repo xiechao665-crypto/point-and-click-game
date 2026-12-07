@@ -68,6 +68,22 @@ document.getElementById('again').addEventListener('click', () => {
   sync();
 });
 
+// Keyboard play, matching the two buttons for players who prefer keys:
+// Enter begins from the title screen, R restarts from the win screen.
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && screen === 'title') {
+    world.started = true;
+    screen = 'play';
+    sync();
+  } else if ((event.key === 'r' || event.key === 'R') && screen === 'win') {
+    const fresh = createWorld();
+    Object.assign(world, fresh);
+    world.started = true;
+    screen = 'play';
+    sync();
+  }
+});
+
 if (shot) {
   const staged = stageShot(shot, world);
   screen = staged.screen;
