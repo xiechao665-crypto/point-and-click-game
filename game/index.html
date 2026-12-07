@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Last Letter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #17100a; height: 100%; overflow: hidden; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #f3e6c0; }
+  #stage { position: relative; width: 1280px; height: 800px; margin: 0 auto; }
+  canvas { display: block; width: 1280px; height: 800px; }
+  .hidden { display: none !important; }
+  #dialogue {
+    position: absolute; left: 40px; right: 40px; bottom: 96px;
+    background: rgba(24, 14, 6, 0.92); border: 2px solid #8a6a30; border-radius: 10px;
+    padding: 14px 20px; min-height: 74px;
+  }
+  #speaker { color: #ffd76a; font-weight: bold; font-size: 16px; letter-spacing: 0.5px; }
+  #line { font-size: 19px; line-height: 1.45; margin-top: 4px; }
+  #inventory {
+    position: absolute; left: 40px; right: 40px; bottom: 16px; height: 64px;
+    display: flex; gap: 12px; align-items: center;
+    background: rgba(24, 14, 6, 0.85); border: 2px solid #6b4a26; border-radius: 10px;
+    padding: 8px 14px;
+  }
+  #inventory .label { font-size: 14px; color: #c9a25e; letter-spacing: 2px; text-transform: uppercase; }
+  .slot {
+    width: 150px; height: 48px; display: flex; align-items: center; gap: 8px;
+    border: 2px dashed #6b4a26; border-radius: 8px; padding: 4px 10px;
+    font-size: 15px; color: #8a7a5a; cursor: default; user-select: none;
+  }
+  .slot.owned { border-style: solid; border-color: #c9a25e; color: #f3e6c0; cursor: pointer; background: rgba(201, 162, 94, 0.12); }
+  .slot.selected { outline: 3px solid #ffd76a; background: rgba(255, 215, 106, 0.22); }
+  .slot svg { flex: none; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: rgba(12, 7, 3, 0.72); padding: 40px;
+  }
+  .overlay h1 { font-size: 52px; color: #ffd76a; margin-bottom: 10px; text-shadow: 0 3px 12px rgba(0,0,0,0.8); }
+  .overlay p { font-size: 20px; line-height: 1.6; max-width: 640px; color: #f3e6c0; }
+  .overlay .hint { font-size: 16px; color: #c9a25e; margin-top: 18px; }
+  .overlay button {
+    margin-top: 28px; font-family: inherit; font-size: 22px; font-weight: bold;
+    color: #241408; background: #e8c25e; border: none; border-radius: 10px;
+    padding: 14px 42px; cursor: pointer;
+  }
+  .overlay button:hover { background: #ffd76a; }
+  #win-letter { font-style: italic; font-size: 23px; color: #fff6d8; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="800"></canvas>
+
+  <div id="dialogue">
+    <div id="speaker">Pip</div>
+    <div id="line"></div>
+  </div>
+
+  <div id="inventory">
+    <span class="label">Inventory</span>
+    <div class="slot" data-item="key">
+      <svg width="26" height="26" viewBox="0 0 26 26"><g stroke="#e8c25e" stroke-width="2.5" fill="none"><circle cx="8" cy="8" r="5" fill="#e8c25e" stroke="none"/><path d="M11 11 L20 20 M15 15 L20 15 M18 18 L20 18"/></g></svg>
+      <span>Brass key</span>
+    </div>
+    <div class="slot" data-item="lamp">
+      <svg width="26" height="26" viewBox="0 0 26 26"><g><ellipse cx="13" cy="19" rx="8" ry="4.5" fill="#54765f"/><rect x="11" y="8" width="4" height="11" fill="#54765f"/><ellipse cx="13" cy="8" rx="4" ry="6" fill="#ffdf7e"/></g></svg>
+      <span>Oil lamp</span>
+    </div>
+  </div>
+
+  <div id="title" class="overlay">
+    <h1>The Clockmaker's Last Letter</h1>
+    <p>A point and click mystery in one rainy workshop.<br>
+    Master Elias is gone. His last letter is locked in the desk, and the old clock stopped at midnight.</p>
+    <p class="hint">Click the glowing objects to explore. Pip, the apprentice, always has a hint.</p>
+    <button id="begin" type="button">Begin</button>
+  </div>
+
+  <div id="win" class="overlay hidden">
+    <h1>The Last Letter</h1>
+    <p>The clock strikes twelve, and a hidden drawer springs open.</p>
+    <p id="win-letter"></p>
+    <p class="hint">You found the letter. The workshop ticks again.</p>
+    <button id="again" type="button">Play again</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
